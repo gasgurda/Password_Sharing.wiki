@@ -6,7 +6,7 @@ OS - debian 7
 `apt-get install nginx git ruby1.9.1-dev make libsqlite3-dev build-essential`
 
 2 - Установка софта для Ruby \
-`gem install bundler`
+`gem install bundler -v 1.13.6`
 
 3 - Установка софта для Ruby \
 `gem install rake -v '12.0.0'`
