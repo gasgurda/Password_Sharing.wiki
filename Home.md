@@ -85,4 +85,4 @@ OS - debian 7
 `/etc/init.d/unicorn start`
 
 27 - Добавляем логирование демона Password_sharing \
-`echo «@reboot /bin/bash -l -c 'service unicorn start » /root/unicorn_cron.log 2>&1'» » /var/spool/cron/crontabs/root`
+echo "@reboot /bin/bash -l -c 'service unicorn start>> /root/unicorn_cron.log 2>&1'" >> /var/spool/cron/crontabs/root
