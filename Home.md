@@ -38,46 +38,46 @@ OS - debian 7
 12 - Добавляется в crontab правило которое будет запускать очистку базы от записей старше 30 дней. \
 `whenever –update-crontab`
 
-15 - Если требуется то включаем или отправку паролей через e-mail (line 3) , меняем e-mail отправителя (line 4) в конфиге  `/var/www/password_sharing/config/config.yml`
+13 - Если требуется то включаем или отправку паролей через e-mail (line 3) , меняем e-mail отправителя (line 4) в конфиге  `/var/www/password_sharing/config/config.yml`
 
-16 - Создаем папку /etc/unicorn и копируем в неё  файл /var/www/password_sharing/etc/unicorn/password_sharing.conf\
+14 - Создаем папку /etc/unicorn и копируем в неё  файл /var/www/password_sharing/etc/unicorn/password_sharing.conf\
 `cp /var/www/password_sharing/etc/unicorn/password_sharing.conf /etc/unicorn/password_sharing.conf`
 
-17 - Копируем  файл /var/www/password_sharing/etc/init.d/unicorn на сервер в тоже месторасположение\
+15 - Копируем  файл /var/www/password_sharing/etc/init.d/unicorn на сервер в тоже месторасположение \
 `cp /var/www/password_sharing/etc/init.d/unicorn /etc/init.d/unicorn`
 
-18 - Делаем скрипт исполняемым и добавляем а автозагрузку \
+16 - Делаем скрипт исполняемым и добавляем а автозагрузку \
 `chmod +x /etc/init.d/unicorn && update-rc.d unicorn defaults`
 
-19 - Копируем nginx конфиг из архива на сервер в /etc/nginx/sites-available/ и редактируем под свои нужны (ssl files, ip , domain name, permited ip, security file)\
+17 - Копируем nginx конфиг из архива на сервер в /etc/nginx/sites-available/ и редактируем под свои нужны (ssl files, ip , domain name, permited ip, security file)\
 `cp /var/www/password_sharing/etc/nginx/sites-enabled/password_sharing /etc/nginx/sites-available/password_sharing`
 
-20 - Включаем сайт \
+18 - Включаем сайт \
 `ln -s /etc/nginx/sites-available/password_sharing /etc/nginx/sites-enabled/`
 
-21 - Устанавливаем postfix, выбор - по умолчанию. \
+19 - Устанавливаем postfix, выбор - по умолчанию. \
 `apt-get install postfix`
 
-22 - Настроить postfix relay (/etc/postfix/main.cf) , без авторизации: \
+20 - Настроить postfix relay (/etc/postfix/main.cf) , без авторизации: \
 `relayhost=mail.example.com`
 
-23 - Перезапускаем postfix \
+21 - Перезапускаем postfix \
 `service postfix restart`
 
-24 - Делаем владельцем папки для web учетную запись apache2 \
+22 - Делаем владельцем папки для web учетную запись apache2 \
 `chown -R www-data:www-data /var/www/`
 
-25 - Создаем логин для авторизации nginx \
+23 - Создаем логин для авторизации nginx \
 `sh -c «echo -n 'admin:' » /etc/nginx/sharing.passwd»`
 
-26 - Создаем пароль для авторизации nginx \
+24 - Создаем пароль для авторизации nginx \
 `sh -c «openssl passwd -apr1 » /etc/nginx/sharing.passwd»`
 
-27 - Перезапускаем NGINX \
+25 - Перезапускаем NGINX \
 `service nginx restart`
 
-28 - Запускаем Password_sharing \
+26 - Запускаем Password_sharing \
 `/etc/init.d/unicorn start`
 
-29 - Добавляем логирование демона Password_sharing \
+27 - Добавляем логирование демона Password_sharing \
 `echo «@reboot /bin/bash -l -c 'service unicorn start » /root/unicorn_cron.log 2>&1'» » /var/spool/cron/crontabs/root`
