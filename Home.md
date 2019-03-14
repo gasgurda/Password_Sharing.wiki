@@ -38,7 +38,7 @@ OS - debian 7
 12 - Добавляется в crontab правило которое будет запускать очистку базы от записей старше 30 дней. \
 `whenever –update-crontab`
 
-13 - Если требуется то включаем или отправку паролей через e-mail (line 3) , меняем e-mail отправителя (line 4) в конфиге  `/var/www/password_sharing/config/config.yml`
+13 - Если требуется то включаем или отправку паролей через e-mail (line 3) , меняем e-mail отправителя (line 4) в конфиге \ `/var/www/password_sharing/config/config.yml`
 
 14 - Создаем папку /etc/unicorn и копируем в неё  файл /var/www/password_sharing/etc/unicorn/password_sharing.conf\
 `cp /var/www/password_sharing/etc/unicorn/password_sharing.conf /etc/unicorn/password_sharing.conf`
