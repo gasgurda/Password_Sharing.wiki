@@ -73,7 +73,7 @@ OS - debian 7
 `chown -R www-data:www-data /var/www/`
 
 23 - Создаем логин для авторизации nginx \
-`sh -c «echo -n 'admin:' » /etc/nginx/sharing.passwd»`
+`sh -c "echo -n 'admin:'>> /etc/nginx/sharing.passwd"`
 
 24 - Создаем пароль для авторизации nginx \
 `sh -c «openssl passwd -apr1 » /etc/nginx/sharing.passwd»`
