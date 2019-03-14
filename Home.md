@@ -43,6 +43,7 @@ OS - debian 7
  `/var/www/password_sharing/config/config.yml`
 
 14 - Создаем папку /etc/unicorn и копируем в неё  файл /var/www/password_sharing/etc/unicorn/password_sharing.conf\
+`mkdir /etc/unicorn`
 `cp /var/www/password_sharing/etc/unicorn/password_sharing.conf /etc/unicorn/password_sharing.conf`
 
 15 - Копируем  файл /var/www/password_sharing/etc/init.d/unicorn на сервер в тоже месторасположение \
