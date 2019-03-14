@@ -27,7 +27,7 @@ OS - debian 7
 `bundle install`
 
 9 - Если установщик просит дополнительную установку то ставим \
-`gem install rdoc-data; rdoc-data –-install`
+`gem install rdoc-data; /usr/local/bin/rdoc-data –-install`
 
 10 - Сборка Ruby \
 `RAILS_ENV=production bundle exec rake assets:precompile:all`
