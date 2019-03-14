@@ -76,7 +76,7 @@ OS - debian 7
 `sh -c "echo -n 'admin:'>> /etc/nginx/sharing.passwd"`
 
 24 - Создаем пароль для авторизации nginx \
-`sh -c «openssl passwd -apr1 » /etc/nginx/sharing.passwd»`
+`sh -c "openssl passwd -apr1 >> /etc/nginx/sharing.passwd"`
 
 25 - Перезапускаем NGINX \
 `service nginx restart`
